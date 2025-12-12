@@ -1,0 +1,23 @@
+# Build outputs
+bin/
+obj/
+publish/
+
+# IDE
+.vs/
+.vscode/
+*.user
+*.suo
+*.sln.docstates
+
+# OS
+.DS_Store
+Thumbs.db
+
+# dotnet
+.dotnet/
+*.dll
+*.exe
+
+# Node (if you add it later)
+node_modules/
