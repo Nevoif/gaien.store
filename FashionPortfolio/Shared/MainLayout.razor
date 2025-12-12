@@ -1,0 +1,25 @@
+@inherits LayoutComponentBase
+
+<div class="page-wrapper">
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="/">
+                    <img src="/images/logo2.svg" alt="Gaien Milano" style="height:56px; vertical-align:middle;" />
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/about">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        @Body
+    </main>
+
+    <footer>
+        <p>© @DateTime.Now.Year Gaien Milano</p>
+    </footer>
+</div>

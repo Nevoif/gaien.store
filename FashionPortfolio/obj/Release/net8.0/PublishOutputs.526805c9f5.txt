@@ -1,0 +1,2 @@
+/home/nevoif/finalfashion/FashionPortfolio/bin/Release/net8.0/publish/emcc-props.json
+/home/nevoif/finalfashion/FashionPortfolio/bin/Release/net8.0/publish/web.config

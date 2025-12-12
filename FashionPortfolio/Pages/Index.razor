@@ -1,0 +1,171 @@
+@page "/"
+@using FashionPortfolio.Models
+@using FashionPortfolio.Services
+@inject ICollectionService CollectionService
+
+<PageTitle>Gaien Milano</PageTitle>
+
+<section class="hero">
+    <div class="hero-grid">
+        <!-- Top Left -->
+        <div class="hero-square hero-square-tl">
+            <img src="/images/Bspotlight1.jpg" alt="Featured Product" />
+        </div>
+        
+        <!-- Top Right -->
+        <div class="hero-square hero-square-tr">
+            <img src="/images/Bspotlight2.jpg" alt="Featured Product" />
+        </div>
+        
+        <!-- Center Spotlight -->
+        <div class="hero-center">
+            <img src="/images/Bspotlight3.jpg" alt="Gaien Milano Collection" />
+        </div>
+        
+        <!-- Bottom Left -->
+        <div class="hero-square hero-square-bl">
+            <img src="/images/Bspotlight4.jpg" alt="Featured Product" />
+        </div>
+        
+        <!-- Bottom Right -->
+        <div class="hero-square hero-square-br">
+            <img src="/images/Bspotlight5.jpg" alt="Featured Product" />
+        </div>
+    </div>
+</section>
+
+    <section id="collections" class="collections-section">
+        <h2 class="section-title">Bio-Constructed Collection 2025</h2>
+        
+        @if (collections != null && collections.Any())
+        {
+            foreach (var collection in collections)
+            {
+                <div class="collection-card @(IsCollectionExpanded(collection.Id) ? "active" : "")">
+                    <div class="collection-header">
+                        <h3 class="collection-title" role="button" tabindex="0" aria-expanded="@(IsCollectionExpanded(collection.Id))" @onclick:stopPropagation="true" @onclick="() => ToggleCollection(collection.Id)" @onkeydown="e => ToggleCollectionOnKey(e, collection.Id)">@collection.Name</h3>
+                        <span class="expand-icon" role="button" aria-expanded="@(IsCollectionExpanded(collection.Id))" @onclick:stopPropagation="true" @onclick="() => ToggleCollection(collection.Id)">&#9662;</span>
+                    </div>
+                    <div class="collection-content">
+                        <div class="categories">
+                            @foreach (var category in GetCategories(collection))
+                                {
+                                    var key = GetCategoryKey(collection.Id, category);
+                                    <div class="category @(IsCategoryExpanded(collection.Id, category) ? "active" : "")">
+                                            <div class="category-header">
+                                            <h4 class="category-title" role="button" tabindex="0" aria-expanded="@(IsCategoryExpanded(collection.Id, category))" @onclick:stopPropagation="true" @onclick="() => ToggleCategory(collection.Id, category)" @onkeydown="e => ToggleCategoryOnKey(e, collection.Id, category)">@category</h4>
+                                            <span class="expand-icon category-dot" role="button" tabindex="0" aria-label="Toggle @category" aria-expanded="@(IsCategoryExpanded(collection.Id, category))" @onclick:stopPropagation="true" @onclick="() => ToggleCategory(collection.Id, category)"></span>
+                                        </div>
+                                        <div class="category-content">
+                                            <div class="garment-grid">
+                                                @foreach (var garment in collection.Garments.Where(g => g.Category == category))
+                                                {
+                                                    <div class="garment-item">
+                                                        <div class="garment-image">
+                                                            <img src="@garment.ImageUrl" alt="@garment.Name" />
+                                                        </div>
+                                                        <div class="garment-info">
+                                                            <p class="garment-name">@garment.Name</p>
+                                                        </div>
+                                                    </div>
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <p style="text-align: center; padding: 60px 0;">Loading collections...</p>
+        }
+    </section>
+
+<!-- footer moved to layout -->
+
+@code {
+    private List<Collection>? collections;
+    private HashSet<int> expandedCollections = new();
+    private HashSet<string> expandedCategories = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        collections = await CollectionService.GetCollectionsAsync();
+    }
+
+    private void ToggleCollection(int collectionId)
+    {
+        if (expandedCollections.Contains(collectionId))
+        {
+            expandedCollections.Remove(collectionId);
+        }
+        else
+        {
+            expandedCollections.Add(collectionId);
+        }
+    }
+
+    private List<string> GetCategories(Collection collection)
+    {
+        return collection.Garments
+            .Select(g => g.Category)
+            .Distinct()
+            .OrderBy(c => c)
+            .ToList();
+    }
+
+    private string GetCategoryKey(int collectionId, string category)
+    {
+        return $"{collectionId}|{category}";
+    }
+
+    private void ToggleCategory(int collectionId, string category)
+    {
+        var key = GetCategoryKey(collectionId, category);
+        if (expandedCategories.Contains(key))
+        {
+            // closing this category — just remove it
+            expandedCategories.Remove(key);
+        }
+        else
+        {
+            // opening this category: close other categories in the same collection
+            var prefix = collectionId + "|";
+            var toRemove = expandedCategories.Where(k => k.StartsWith(prefix)).ToList();
+            foreach (var r in toRemove)
+            {
+                expandedCategories.Remove(r);
+            }
+            expandedCategories.Add(key);
+        }
+    }
+
+    private bool IsCollectionExpanded(int collectionId)
+    {
+        return expandedCollections.Contains(collectionId);
+    }
+
+    private bool IsCategoryExpanded(int collectionId, string category)
+    {
+        return expandedCategories.Contains(GetCategoryKey(collectionId, category));
+    }
+
+    private void ToggleCollectionOnKey(KeyboardEventArgs e, int collectionId)
+    {
+        if (e.Key == "Enter" || e.Key == " " || e.Code == "Space")
+        {
+            ToggleCollection(collectionId);
+        }
+    }
+
+    private void ToggleCategoryOnKey(KeyboardEventArgs e, int collectionId, string category)
+    {
+        if (e.Key == "Enter" || e.Key == " " || e.Code == "Space")
+        {
+            ToggleCategory(collectionId, category);
+        }
+    }
+}
