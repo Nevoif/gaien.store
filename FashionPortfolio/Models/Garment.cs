@@ -16,6 +16,6 @@ namespace FashionPortfolio.Models
     public string Name { get; set; } = string.Empty;
     //public string Season { get; set; } = string.Empty;
     //public int Year { get; set; }
-    public List<Garment> Garments { get; set; } = new();
+    public List<Garment> Garments { get; set; } = [];
   }
 }
