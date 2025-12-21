@@ -72,7 +72,7 @@ namespace FashionPortfolio.Services
                       new() { Id = 42, Name = "Belt #B", ImageUrl = "/images/AccessoryOne2.jpg", Category = "Gaien Accesories", CollectionId = 3 },
                       new() { Id = 43, Name = "Glasses #A", ImageUrl = "/images/AccessoryOne3.jpg", Category = "Gaien Accesories", CollectionId = 3 },
                       new() { Id = 44, Name = "Accessory Set", ImageUrl = "/images/AccessoryOne4.jpg", Category = "Gaien Accesories", CollectionId = 3 },
-                      new Garment { Id = 45, Name = "Gloves", ImageUrl = "/images/AccessoryOne5.jpg", Category = "Gaien Accesories", CollectionId = 3 },
+                      new() { Id = 45, Name = "Gloves", ImageUrl = "/images/AccessoryOne5.jpg", Category = "Gaien Accesories", CollectionId = 3 },
                       new() { Id = 46, Name = "Glasses #B", ImageUrl = "/images/AccessoryOne6.jpg", Category = "Gaien Accesories", CollectionId = 3 },
                       new() { Id = 46, Name = "Mask-Hat", ImageUrl = "/images/AccessoryOne7.jpg", Category = "Gaien Accesories", CollectionId = 3 },
                       new() { Id = 46, Name = "Glasses #C", ImageUrl = "/images/AccessoryOne8.jpg", Category = "Gaien Accesories", CollectionId = 3 },
