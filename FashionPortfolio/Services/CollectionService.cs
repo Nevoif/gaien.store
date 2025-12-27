@@ -13,8 +13,6 @@ namespace FashionPortfolio.Services
                 new() {
                     Id = 1,
                     Name = "Shoes",
-                    //Season = "Spring",
-                    //Year = 2025,
                     Garments =
                     [
                         new() { Id = 2, Name = "Karhide #A", ImageUrl = "/images/ShoeOne2.jpg", Category = "Karhide", CollectionId = 1 },
@@ -39,8 +37,6 @@ namespace FashionPortfolio.Services
                 new() {
                     Id = 2,
                     Name = "Bags",
-                    //Season = "Fall",
-                    //Year = 2024,
                     Garments =
                     [
                         new() { Id = 22, Name = "Modular Tote", ImageUrl = "/images/BagOne2.jpg", Category = "Modular", CollectionId = 2 },
@@ -64,8 +60,6 @@ namespace FashionPortfolio.Services
                 new() {
                     Id = 3,
                     Name = "Accessories",
-                    //Season = "Winter",
-                    //Year = 2024,
                     Garments =
                     [
                       new() { Id = 41, Name = "Belt #A", ImageUrl = "/images/AccessoryOne1.jpg", Category = "Gaien Accesories", CollectionId = 3 },
