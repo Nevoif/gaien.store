@@ -1,16 +1,16 @@
 namespace FashionPortfolio.Services
 {
-  using FashionPortfolio.Models;
+    using FashionPortfolio.Models;
 
-  public class CollectionService : ICollectionService
-  {
-    private readonly List<Collection> _collections;
-
-    public CollectionService()
+    public class CollectionService : ICollectionService
     {
-      _collections =
-            [
-                new() {
+        private readonly List<Collection> _collections;
+
+        public CollectionService()
+        {
+            _collections =
+                  [
+                      new() {
                     Id = 1,
                     Name = "Shoes",
                     Garments =
@@ -73,25 +73,25 @@ namespace FashionPortfolio.Services
 
                     ]
                 }
-            ];
-    }
+                  ];
+        }
 
-    public Task<List<Collection>> GetCollectionsAsync()
-    {
-      return Task.FromResult(_collections);
-    }
+        public Task<List<Collection>> GetCollectionsAsync()
+        {
+            return Task.FromResult(_collections);
+        }
 
-    public Task<Collection?> GetCollectionByIdAsync(int id)
-    {
-      var collection = _collections.FirstOrDefault(c => c.Id == id);
-      return Task.FromResult(collection);
-    }
+        public Task<Collection?> GetCollectionByIdAsync(int id)
+        {
+            var collection = _collections.FirstOrDefault(c => c.Id == id);
+            return Task.FromResult(collection);
+        }
 
-    public Task<List<Garment>> GetGarmentsByCategoryAsync(int collectionId, string category)
-    {
-      var collection = _collections.FirstOrDefault(c => c.Id == collectionId);
-      var garments = collection?.Garments.Where(g => g.Category == category).ToList() ?? [];
-      return Task.FromResult(garments);
+        public Task<List<Garment>> GetGarmentsByCategoryAsync(int collectionId, string category)
+        {
+            var collection = _collections.FirstOrDefault(c => c.Id == collectionId);
+            var garments = collection?.Garments.Where(g => g.Category == category).ToList() ?? [];
+            return Task.FromResult(garments);
+        }
     }
-  }
 }
