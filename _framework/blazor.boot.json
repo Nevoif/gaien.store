@@ -1,7 +1,7 @@
 {
   "mainAssemblyName": "FashionPortfolio",
   "resources": {
-    "hash": "sha256-3zSKjvM5mYilJN8bFBzGBNQ3tUxttEM5zAdXayT42iI=",
+    "hash": "sha256-74GM2nyrtrdYpL529RnD9PIkRebkBK0D2vvpyj2AvP4=",
     "jsModuleNative": {
       "dotnet.native.js": "sha256-NljIbpK/1KCj0+knpX8U77Rbl5kTtfFIuFjK7AuczEw="
     },
@@ -48,7 +48,7 @@
       "System.Text.Json.wasm": "sha256-1KgIAMAl2smt63FtxqMONS0r7ox8LJZ7eD4HpHMyFeQ=",
       "System.Text.RegularExpressions.wasm": "sha256-nE7XCiyeCswUnRGdXOQvcHP+XMWXcToACrazpZlocBI=",
       "System.Private.CoreLib.wasm": "sha256-EYncv7oNR/R8CjKu5OD16MehPU3lmSJMaU9K9UNVLkE=",
-      "FashionPortfolio.wasm": "sha256-HFowz2IBC6Dj6rrflI2/2ayy6yuM2hr1mHSExSn681s="
+      "FashionPortfolio.wasm": "sha256-4fk+xQnVryxvj8wtRvABwJVqg4gS6o3fqrkmERhFq7Y="
     }
   },
   "cacheBootResources": true,
