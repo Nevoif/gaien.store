@@ -1,0 +1,32 @@
+name: deploy to github pages
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: setup .net
+      uses: actions/setup-dotnet@v3
+      with:
+        dotnet-version: '8.0.x'
+
+    - name: publish project
+      run: dotnet publish finalfashion.sln -c Release -o release
+
+    - name: add .nojekyll
+      run: touch release/wwwroot/.nojekyll
+
+    - name: fix 404 routing
+      run: cp release/wwwroot/index.html release/wwwroot/404.html
+
+    - name: deploy to gh-pages
+      uses: peaceiris/actions-gh-pages@v3
+      with:
+        github_token: ${{ secrets.GITHUB_TOKEN }}
+        publish_dir: release/wwwroot
+        cname: gaien.store
